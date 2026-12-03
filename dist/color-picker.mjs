@@ -1,4 +1,4 @@
-import {triggerOrigin} from './trigger-motion.mjs';
+import {triggerOrigin} from './trigger-motion.mjs?v=daf931e8b2';
 // Native adaptation of the beUI color picker interaction pattern.
 export function hsvToHex(h,s,v){
   h=((h%360)+360)%360;s=Math.max(0,Math.min(1,s));v=Math.max(0,Math.min(1,v));

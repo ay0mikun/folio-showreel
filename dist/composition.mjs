@@ -63,3 +63,6 @@ export function renderComposition(context,width,height,time,screens,settings,bac
   }
   context.restore();
 }
+
+export function releaseComposition(context){const layer=layers.get(context);if(layer)layer.canvas.width=layer.canvas.height=1;layers.delete(context)}
+export function backgroundHasAlpha(settings){return settings.background==='none'||settings.background==='solid'&&/^#[\da-f]{8}$/i.test(settings.solidColor||'')&&parseInt(settings.solidColor.slice(7),16)<255}

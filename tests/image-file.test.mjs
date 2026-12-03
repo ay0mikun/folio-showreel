@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validImageFile} from '../dist/image-file.mjs';
+test('valid images without a supplied MIME type remain uploadable',()=>{for(const name of ['Screen.PNG','design.jpg','art.webp','screen.svg'])assert.ok(validImageFile({name,type:''}));assert.ok(validImageFile({name:'art.png',type:'application/octet-stream'}));assert.ok(validImageFile({name:'art',type:'image/png'}))});
+test('unknown or unsupported file formats remain rejected',()=>{for(const file of [{name:'clip.mp4',type:'video/mp4'},{name:'photo.heic',type:''},{name:'image.png',type:'text/html'}])assert.equal(validImageFile(file),false)});

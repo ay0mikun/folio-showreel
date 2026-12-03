@@ -24,3 +24,7 @@ test('HTML, manifest and stylesheet assets exist locally',()=>{
   references.push(...[...css.matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g)].map(match=>match[1]));
   for(const target of references.filter(value=>!/^https?:|^data:/.test(value)))assert.ok(existsSync(resolve(root,target.split('?')[0])),`Missing asset ${target}`);
 });
+
+test('all four self-hosted UI sounds exist',()=>{
+  for(const cue of ['click','result-ping','success','error'])assert.ok(existsSync(resolve(root,`assets/sfx/${cue}.m4a`)));
+});

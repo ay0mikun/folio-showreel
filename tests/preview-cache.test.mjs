@@ -10,3 +10,4 @@ test('visual edits invalidate the preview',()=>{for(const changes of [{padding:2
 
 test('timing-only changes do not repaint a held image in a twelve-screen composition',()=>{const sources=Array.from({length:12},(_,i)=>({url:`source-${i}`}));const frames=new Set();for(let i=1;i<=99;i++)frames.add(key(0,{seconds:i/10,fade:.05,feel:i%2?'soft':'stiff'},sources));assert.equal(frames.size,1)});
 test('transition timing and easing still invalidate an in-progress dissolve',()=>{assert.notEqual(key(1.8),key(1.8,{feel:'stiff'}));assert.notEqual(key(1.8),key(1.8,{fade:.3}))});
+test('Stiff easing endpoints reuse the same image outside the actual blend',()=>{assert.equal(key(1.51,{feel:'stiff'}),key(0,{feel:'stiff'}));assert.equal(key(1.95,{feel:'stiff'}),key(2,{feel:'stiff'}))});

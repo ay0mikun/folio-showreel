@@ -1,5 +1,5 @@
-import {GIFEncoder} from './vendor/gifenc.mjs';
-import {gifPalette} from './gif-palette.mjs';
+import {GIFEncoder} from './vendor/gifenc.mjs?v=2177612443';
+import {gifPalette} from './gif-palette.mjs?v=0313681560';
 let encoder,transparent=false;
 self.onmessage=event=>{
   const {type,rgba,width,height,delay}=event.data;

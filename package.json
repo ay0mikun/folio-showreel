@@ -5,6 +5,11 @@
   "description": "A browser-local video and GIF showreel studio with original-size exports and custom backgrounds.",
   "scripts": {
     "dev": "python3 -m http.server 8766 --directory dist",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

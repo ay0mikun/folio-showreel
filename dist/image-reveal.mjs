@@ -1,4 +1,4 @@
-import {createParticleField,averageCells} from './vendor/easyui-particles.mjs';
+import {createParticleField,averageCells} from './vendor/easyui-particles.mjs?v=4b81f0269f';
 const PALETTE=['#8ea2ff','#7ee8d6','#ffd28a','#ff9bb8','#c4b0ff','#f4f4f5'];
 export function revealState(progress,completed=false){
   const p=Math.max(0,Math.min(completed?1:.985,Number(progress)||0));

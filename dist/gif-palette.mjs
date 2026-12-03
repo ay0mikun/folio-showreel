@@ -1,4 +1,4 @@
-import {quantize,applyPalette} from './vendor/gifenc.mjs';
+import {quantize,applyPalette} from './vendor/gifenc.mjs?v=2177612443';
 export function gifPalette(pixels,transparent=false){
   const palette=quantize(pixels,transparent?255:256,{format:'rgb565'});
   const indexed=applyPalette(pixels,palette,'rgb565');
